@@ -120,7 +120,7 @@ class HeaderDrawer extends Component {
         reset(details);
         if (details === this.refs.details) {
           removeTrapFocus();
-          const openDetails = this.querySelectorAll('details[open]:not(accordion-custom > details)');
+          const openDetails = this.querySelectorAll('details[open]');
           openDetails.forEach(reset);
         } else {
           trapFocus(this.refs.details);
@@ -148,7 +148,7 @@ class HeaderDrawer extends Component {
    * @param {HTMLDetailsElement} details - The details element containing the accordions
    */
   preventInitialAccordionAnimations(details) {
-    const content = details.querySelectorAll('accordion-custom .details-content');
+    const content = details.querySelectorAll('.details-content');
 
     content.forEach((element) => {
       if (element instanceof HTMLElement) {

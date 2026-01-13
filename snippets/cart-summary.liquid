@@ -45,13 +45,6 @@
         ></script>
 
         <cart-note style="display: flex;">
-          <accordion-custom
-            class="cart-note"
-            {% if settings.cart_note_open_by_default %}
-              open-by-default-on-desktop
-              open-by-default-on-mobile
-            {% endif %}
-          >
             <details
               class="details"
               {% if settings.cart_note_open_by_default %}
@@ -84,7 +77,6 @@
                 >{{ cart.note }}</textarea>
               </div>
             </details>
-          </accordion-custom>
         </cart-note>
       {% endif %}
       {% if settings.show_cart_note and settings.show_add_discount_code %}
@@ -102,15 +94,9 @@
           endfor
 
           assign discount_codes = discount_codes | uniq
-
-          # Evaluate the boolean expression for the disclosure state
-          if discount_codes.size == 0
-            assign disclosure_expanded = false
-          else
-            assign disclosure_expanded = true
-          endif
         %}
 
+        {% comment %}
         <disclosure-custom class="cart-discount">
           <button
             aria-controls="cart-discount-disclosure"
@@ -216,6 +202,7 @@
             </div>
           </div>
         </disclosure-custom>
+        {% endcomment %}
       {% endif %}
     </div>
   {% endif %}

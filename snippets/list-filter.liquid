@@ -24,20 +24,6 @@
   endif
 %}
 
-<accordion-custom
-  class="facets__item"
-  {% if filter_style == 'horizontal' %}
-    data-disable-animation-on-desktop="true"
-    data-close-with-escape="true"
-  {% endif %}
-
-  {% if filter_style == 'vertical' %}
-    open
-    open-by-default-on-mobile
-    open-by-default-on-desktop
-  {% endif %}
-  data-filter-param-name="{{ filter.param_name | escape | replace: '.', '-' }}"
->
   <details
     id="Facet-Details-{{ sectionId }}-{{ filter.param_name | escape | replace: '.', '-' }}"
     class="facets__panel"
@@ -423,7 +409,7 @@
       </facet-inputs-component>
     </floating-panel-component>
   </details>
-</accordion-custom>
+
 
 {% stylesheet %}
   .facets input:checked + label {

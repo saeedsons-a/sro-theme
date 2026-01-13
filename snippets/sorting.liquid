@@ -68,12 +68,6 @@
     </div>
   </div>
 
-  <accordion-custom
-    {% if filter_style == 'horizontal' %}
-      data-disable-animation-on-desktop="true"
-      data-close-with-escape="true"
-    {% endif %}
-  >
     <details
       ref="details"
       id="Sorting-{{ section_id }}"
@@ -147,7 +141,6 @@
         </div>
       </floating-panel-component>
     </details>
-  </accordion-custom>
 </sorting-filter-component>
 
 {% stylesheet %}

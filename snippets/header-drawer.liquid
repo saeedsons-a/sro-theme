@@ -111,14 +111,7 @@
                   {%- comment -%}
                     Accordion for links with children, in menus with fewer than 3 levels of links
                   {%- endcomment -%}
-                  {% liquid
-                    assign accordion_state = ''
-                    if first_accordion_open == false and block_settings.drawer_accordion_expand_first
-                      assign first_accordion_open = true
-                      assign accordion_state = 'open-by-default-on-mobile'
-                    endif
-                  %}
-                  <accordion-custom {{ accordion_state }}>
+
                     <details
                       id="Details-menu-drawer-{{ link.handle }}"
                     >
@@ -173,7 +166,6 @@
                         {%- endfor -%}
                       </ul>
                     </details>
-                  </accordion-custom>
                 {% elsif block_settings.drawer_accordion == false and link.links != blank %}
                   {%- comment -%}
                     Flat menus for links with children, in menus with fewer than 3 levels of links
@@ -353,18 +345,11 @@
                                   </span>
                                 </a>
                               {%- else -%}
-                                {% liquid
-                                  assign accordion_state = ''
-                                  if first_accordion_open == false and block_settings.drawer_accordion and block_settings.drawer_accordion_expand_first
-                                    assign first_accordion_open = true
-                                    assign accordion_state = 'open-by-default-on-mobile'
-                                  endif
-                                %}
+
                                 {% if block_settings.drawer_accordion %}
                                   {%- comment -%}
                                     Accordion for links with children, in menus with 3 levels of links
                                   {%- endcomment -%}
-                                  <accordion-custom {{ accordion_state }}>
                                     <details
                                       id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}"
                                     >
@@ -423,7 +408,6 @@
                                         {%- endfor -%}
                                       </ul>
                                     </details>
-                                  </accordion-custom>
                                 {% else %}
                                   {%- comment -%}
                                     Flat menus for links with children, in menus with 3 levels of links
@@ -994,7 +978,7 @@
     animation-fill-mode: backwards;
   }
 
-  .menu-drawer__menu accordion-custom .details-content--no-animation {
+  .menu-drawer__menu .details-content--no-animation {
     animation: none;
     visibility: visible;
     opacity: 1;
@@ -1003,8 +987,7 @@
   }
 
   .menu-drawer__menu details,
-  .menu-drawer__menu-item,
-  .menu-drawer__menu accordion-custom {
+  .menu-drawer__menu-item {
     width: 100%;
   }
 

@@ -1,0 +1,29 @@
+{
+  "name": "sro-theme",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:tailwind": "npx tailwindcss -i ./tailwinds-src.css -o ./assets/tailwind.css",
+    "watch:tailwind": "npx tailwindcss -i ./tailwinds-src.css -o ./assets/tailwind.css --watch",
+    "dev": "concurrently \"npm run watch:tailwind\" \"shopify theme dev --store sro-4.myshopify.com\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saeedsons-a/sro-theme.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/saeedsons-a/sro-theme/issues"
+  },
+  "homepage": "https://github.com/saeedsons-a/sro-theme#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.1.18"
+  }
+}

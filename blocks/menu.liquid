@@ -6,25 +6,9 @@
   assign heading = block_settings.heading
   assign color_scheme = block_settings.color_scheme
   assign show_as_accordion = block_settings.show_as_accordion
-  if show_as_accordion == true and block_settings.accordion_dividers == true
-    assign dividers_enabled = true
-  endif
 %}
 
 {% if menu != blank or heading != blank %}
-  <accordion-custom
-    class="
-      menu
-      {% if show_as_accordion == true %} menu--accordion menu--{{ block_settings.accordion_icon }}{% endif %}
-      {% if dividers_enabled == true %} menu--dividers{% endif %}
-    "
-    data-disable-on-desktop="true"
-    open-by-default-on-desktop
-    {% if show_as_accordion == false %}
-      data-disable-on-mobile="true"
-      open-by-default-on-mobile
-    {% endif %}
-  >
     <details
       class="
         menu__details
@@ -68,7 +52,6 @@
         {% endif %}
       </div>
     </details>
-  </accordion-custom>
 {% endif %}
 
 {% stylesheet %}

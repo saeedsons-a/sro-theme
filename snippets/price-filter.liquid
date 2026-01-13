@@ -9,19 +9,6 @@
   {% render 'price-filter', filter: filter, filter_style: 'vertical' %}
 {%- enddoc -%}
 
-<accordion-custom
-  class="facets__item"
-  {% if filter_style == 'horizontal' %}
-    data-disable-animation-on-desktop="true"
-    data-close-with-escape="true"
-  {% endif %}
-
-  {% if filter_style == 'vertical' %}
-    open
-    open-by-default-on-mobile
-    open-by-default-on-desktop
-  {% endif %}
->
   <details
     class="facets__panel"
     {% if filter_style == 'horizontal' %}
@@ -155,7 +142,7 @@
       </price-facet-component>
     </floating-panel-component>
   </details>
-</accordion-custom>
+
 
 {% stylesheet %}
   /* Price filter */
